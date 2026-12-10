@@ -1,4 +1,4 @@
-import { CinematicScrollStory } from "@/components/CinematicScrollStory";
+import { HeroVideoShowcase } from "@/components/HeroVideoShowcase";
 import { FloatingReviewWall } from "@/components/FloatingReviewWall";
 import {
   BusinessProblemSection,
@@ -12,7 +12,7 @@ import {
 export default function HomePage() {
   return (
     <>
-      <CinematicScrollStory />
+      <HeroVideoShowcase />
       <BusinessProblemSection />
       <CapabilitiesSection />
       <IndustrySolutionsSection />

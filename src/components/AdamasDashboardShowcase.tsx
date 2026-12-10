@@ -8,23 +8,24 @@ import {
   MessageSquare,
   PhoneCall,
   ShieldCheck,
+  TrendingUp,
   Users,
 } from "lucide-react";
 
 type AdamasTab = "dashboard" | "counsellor" | "capture";
 
 const PROGRAMMES = [
-  { name: "B.Tech CSE (AI & Machine Learning)", count: 84, pct: 100 },
+  { name: "B.Tech CSE (AI & ML)", count: 84, pct: 100 },
   { name: "B.Tech CSE (Data Science)", count: 62, pct: 74 },
-  { name: "BBA (Hons.) & Management", count: 48, pct: 57 },
-  { name: "B.Sc Applied Statistics & Data Science", count: 39, pct: 46 },
-  { name: "B.Pharm & Allied Sciences", count: 31, pct: 37 },
+  { name: "BBA (Hons.)", count: 48, pct: 57 },
+  { name: "B.Sc Data Science", count: 39, pct: 46 },
+  { name: "B.Pharm", count: 31, pct: 37 },
 ];
 
 const RECENT_REQUESTS = [
-  { ref: "TARA-284", topic: "B.Tech CSE Eligibility & Scholarship", stage: "Callback Booked", lang: "EN" },
-  { ref: "TARA-281", topic: "Girls Hostel Safety & Fee Schedule", stage: "Staff Assigned", lang: "Hinglish" },
-  { ref: "TARA-277", topic: "Lateral Entry Mechanical 68%", stage: "Resolved", lang: "EN" },
+  { ref: "TARA-284", tag: "B.Tech Eligibility", stage: "Callback Booked", lang: "EN" },
+  { ref: "TARA-281", tag: "Hostel & Fees", stage: "Staff Assigned", lang: "Hinglish" },
+  { ref: "TARA-277", tag: "Lateral Entry 68%", stage: "Resolved", lang: "EN" },
 ];
 
 export function AdamasDashboardShowcase() {
@@ -33,21 +34,21 @@ export function AdamasDashboardShowcase() {
   return (
     <div className="premium-glass-card overflow-hidden rounded-3xl">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-900/10 bg-white/80 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-900/10 bg-white/70 px-4 py-3 backdrop-blur-md">
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-violet-600" />
           <span className="text-xs font-bold text-[#121629]">
             Adamas AI · Admissions Console
           </span>
           <span className="rounded-full bg-[#F8F7FC] px-2.5 py-0.5 text-[10px] font-semibold text-violet-800 ring-1 ring-violet-200/80">
-            Prototype Scenario Preview
+            Prototype Data
           </span>
         </div>
 
         <div className="flex items-center gap-1 rounded-full bg-[#F8F7FC] p-0.5">
           {[
-            { id: "dashboard" as const, label: "Admissions Data" },
-            { id: "counsellor" as const, label: "Talk to Tara UI" },
+            { id: "dashboard" as const, label: "Admissions KPIs" },
+            { id: "counsellor" as const, label: "Tara UI" },
             { id: "capture" as const, label: "Staff View" },
           ].map((t) => (
             <button
@@ -68,28 +69,31 @@ export function AdamasDashboardShowcase() {
 
       {tab === "dashboard" && (
         <div className="space-y-4 p-4">
-          {/* KPI Strip */}
+          {/* Instant-Read KPI Strip */}
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {[
-              { label: "Conversations", val: "284", sub: "Test suite / demo", icon: MessageSquare },
-              { label: "Consented Leads", val: "96", sub: "33.8% capture", icon: Users },
-              { label: "Callbacks Booked", val: "44", sub: "Admission team", icon: PhoneCall },
-              { label: "Open Requests", val: "18", sub: "Queue active", icon: GraduationCap },
+              { label: "Conversations", val: "284", badge: "EN · HI · Hinglish", icon: MessageSquare, color: "text-violet-600" },
+              { label: "Student Leads", val: "96", badge: "34% Consented", icon: Users, color: "text-blue-600" },
+              { label: "Callbacks Booked", val: "44", badge: "Team Queue", icon: PhoneCall, color: "text-emerald-600" },
+              { label: "Open Requests", val: "18", badge: "Active Today", icon: GraduationCap, color: "text-fuchsia-600" },
             ].map((kpi) => {
               const Icon = kpi.icon;
               return (
                 <div
                   key={kpi.label}
-                  className="rounded-2xl border border-amber-900/10 bg-white/90 p-3 shadow-2xs"
+                  className="rounded-2xl border border-white/85 bg-white/80 p-3 shadow-2xs"
                 >
-                  <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-[#6c738d]">
-                    <span>{kpi.label}</span>
-                    <Icon className="h-3.5 w-3.5 text-violet-600" />
+                  <div className="flex items-center justify-between">
+                    <Icon className={`h-4 w-4 ${kpi.color}`} />
+                    <span className="inline-flex items-center gap-0.5 rounded-full bg-[#F8F7FC] px-2 py-0.5 text-[10px] font-bold text-violet-700">
+                      <TrendingUp className="h-2.5 w-2.5" />
+                      {kpi.badge}
+                    </span>
                   </div>
-                  <div className="mt-1 text-lg font-extrabold text-[#121629]">
+                  <div className="mt-2 text-xl font-extrabold tracking-tight text-[#121629]">
                     {kpi.val}
                   </div>
-                  <div className="text-[10px] text-[#6c738d]">{kpi.sub}</div>
+                  <div className="text-[11px] font-medium text-[#6c738d]">{kpi.label}</div>
                 </div>
               );
             })}
@@ -97,16 +101,16 @@ export function AdamasDashboardShowcase() {
 
           <div className="grid gap-4 lg:grid-cols-12">
             {/* Programmes Considered */}
-            <div className="rounded-2xl border border-slate-900/8 bg-white/90 p-4 lg:col-span-7 space-y-2.5">
+            <div className="rounded-2xl border border-white/90 bg-white/85 p-4 lg:col-span-7 space-y-2.5">
               <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#6c738d]">
-                <span>Programmes Students Consider</span>
-                <span className="text-violet-700">2027–28 Schedule</span>
+                <span>Top Programmes Asked</span>
+                <span className="text-violet-700">2027–28 Rules</span>
               </div>
               {PROGRAMMES.map((prog) => (
                 <div key={prog.name} className="space-y-1">
-                  <div className="flex justify-between text-xs font-medium text-[#121629]">
+                  <div className="flex justify-between text-xs font-semibold text-[#121629]">
                     <span className="truncate pr-2">{prog.name}</span>
-                    <span className="font-bold">{prog.count}</span>
+                    <span>{prog.count}</span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                     <div
@@ -118,42 +122,39 @@ export function AdamasDashboardShowcase() {
               ))}
             </div>
 
-            {/* Admissions Queue & Safety */}
+            {/* Admissions Queue & Visual Ratio */}
             <div className="space-y-3 lg:col-span-5">
-              <div className="rounded-2xl border border-slate-900/8 bg-white/90 p-3.5 space-y-2">
+              <div className="rounded-2xl border border-white/90 bg-white/85 p-3.5 space-y-2">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#6c738d]">
-                  Admission Queue (TARA Refs)
+                  Live Request Queue
                 </div>
                 {RECENT_REQUESTS.map((req) => (
                   <div
                     key={req.ref}
-                    className="rounded-xl bg-[#F8F7FC] px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-xl bg-[#F8F7FC] px-3 py-2 text-xs"
                   >
-                    <div className="flex items-center justify-between font-bold text-[#121629]">
-                      <span>{req.ref}</span>
-                      <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-violet-700 ring-1 ring-violet-200/70">
-                        {req.stage}
-                      </span>
+                    <div className="min-w-0">
+                      <div className="font-bold text-[#121629] truncate">{req.tag}</div>
+                      <div className="text-[10px] text-[#6c738d]">
+                        {req.ref} · {req.lang}
+                      </div>
                     </div>
-                    <div className="mt-0.5 flex items-center justify-between text-[11px] text-[#434960]">
-                      <span className="truncate">{req.topic}</span>
-                      <span className="ml-2 shrink-0 text-[10px] text-[#6c738d]">
-                        {req.lang}
-                      </span>
-                    </div>
+                    <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-violet-700 ring-1 ring-violet-200/70">
+                      {req.stage}
+                    </span>
                   </div>
                 ))}
               </div>
 
-              <div className="rounded-2xl border border-emerald-200/70 bg-emerald-50/50 p-3 text-xs text-[#121629]">
-                <div className="flex items-center gap-1.5 font-semibold text-emerald-800">
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  <span>Privacy-Safe Wellbeing &amp; 30 Vapi Tools</span>
+              <div className="rounded-2xl border border-emerald-200/70 bg-emerald-50/70 p-3 text-xs text-[#121629]">
+                <div className="flex items-center gap-1.5 font-bold text-emerald-800">
+                  <ShieldCheck className="h-4 w-4" />
+                  <span>30 Vapi Tools · 2,096 Scenarios</span>
                 </div>
-                <p className="mt-1 text-[11px] text-[#434960] flex items-center gap-1">
-                  <CheckCircle2 className="h-3 w-3 text-emerald-600 shrink-0" />
-                  <span>2,096 evaluation scenarios · 552 backend tests</span>
-                </p>
+                <div className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-[#434960]">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                  <span>Verified fees, eligibility &amp; hostel safety</span>
+                </div>
               </div>
             </div>
           </div>
