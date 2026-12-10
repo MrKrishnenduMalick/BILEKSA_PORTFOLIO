@@ -52,18 +52,18 @@ export default function AboutPage() {
   return (
     <div className="gold-glass-backdrop">
       {/* Editorial Hero */}
-      <section className="relative border-b border-amber-900/10 py-16 sm:py-22">
+      <section className="relative border-b border-amber-400/20 py-16 sm:py-22">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6 space-y-5">
               <span className="premium-glass-card inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-violet-700">
                 <span>About BILEKSA</span>
               </span>
-              <h1 className="text-4xl font-extrabold tracking-tight text-[#121629] sm:text-5xl">
+              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
                 WE MAKE BUSINESS COMMUNICATION{" "}
                 <span className="bileksa-gradient-text">SMARTER.</span>
               </h1>
-              <p className="text-base text-[#434960]">
+              <p className="text-base text-slate-200">
                 BILEKSA builds intelligent AI voice experiences that answer calls, support
                 customers, and capture opportunities 24/7.
               </p>

@@ -41,7 +41,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen text-[#121629] antialiased selection:bg-blue-100 selection:text-blue-950">
+      <body className="min-h-screen text-slate-50 antialiased selection:bg-amber-200 selection:text-slate-950">
         <div aria-hidden="true" className="marble-gold-fixed-canvas" />
         <Navbar />
         <main className="pt-18">{children}</main>

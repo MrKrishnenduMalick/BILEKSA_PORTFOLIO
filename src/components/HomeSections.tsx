@@ -194,10 +194,10 @@ export function BusinessProblemSection() {
               <PhoneMissed className="h-3.5 w-3.5 text-orange-500" />
               <span>Why Businesses Miss Calls</span>
             </span>
-            <h2 className="text-3xl font-bold tracking-tight text-[#121629] sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
               CUSTOMERS CALL. YOUR AI ANSWERS.
             </h2>
-            <p className="text-base text-[#434960]">
+            <p className="text-base text-slate-200">
               Turn every missed ring into a calm, qualified conversation.
             </p>
           </div>
@@ -269,7 +269,7 @@ export function CapabilitiesSection() {
             <Headphones className="h-3.5 w-3.5" />
             <span>Capabilities</span>
           </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#121629] sm:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
             MORE THAN ANSWERING CALLS.
           </h2>
         </div>
@@ -325,7 +325,7 @@ export function IndustrySolutionsSection() {
             <span className="premium-glass-card inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">
               <span>Industries</span>
             </span>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#121629] sm:text-5xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
               ONE VOICE. DIFFERENT BUSINESS NEEDS.
             </h2>
           </div>
@@ -553,7 +553,7 @@ export function OurProcessSection() {
             <RefreshCw className="h-3.5 w-3.5" />
             <span>Our Process</span>
           </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#121629] sm:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
             FROM THE FIRST CALL TO A SMARTER BUSINESS.
           </h2>
         </div>

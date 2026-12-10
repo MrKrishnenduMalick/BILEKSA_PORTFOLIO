@@ -21,10 +21,10 @@ export default function ContactPage() {
                 <PhoneCall className="h-3.5 w-3.5" />
                 <span>Get in Touch</span>
               </span>
-              <h1 className="text-4xl font-extrabold tracking-tight text-[#121629] sm:text-5xl">
+              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
                 LET&apos;S TALK ABOUT YOUR BUSINESS.
               </h1>
-              <p className="text-base text-[#434960]">
+              <p className="text-base text-slate-200">
                 Tell us how your business handles incoming calls today and see a private voice
                 agent demo.
               </p>

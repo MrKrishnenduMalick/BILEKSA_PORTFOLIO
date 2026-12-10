@@ -28,16 +28,16 @@ export default function WorkPage() {
   return (
     <div className="gold-glass-backdrop">
       {/* Opening Header */}
-      <section className="relative border-b border-amber-900/10 py-14 sm:py-20">
+      <section className="relative border-b border-amber-400/20 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3">
             <span className="premium-glass-card inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-blue-700">
               <span>Our Work</span>
             </span>
-            <h1 className="text-4xl font-extrabold tracking-tight text-[#121629] sm:text-5xl">
+            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
               REAL PROJECTS. PRACTICAL VOICE AI.
             </h1>
-            <p className="text-base text-[#434960]">
+            <p className="text-base text-slate-200">
               Visual voice-agent consoles built for instant buyer qualification, student support,
               and booked appointments.
             </p>
@@ -128,11 +128,11 @@ export default function WorkPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-700">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-amber-300">
                 <Layers className="h-4 w-4" />
                 <span>Solution Showcases</span>
               </div>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#121629]">
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
                 Industry voice-agent blueprints
               </h2>
             </div>

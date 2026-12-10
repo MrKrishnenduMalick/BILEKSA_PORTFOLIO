@@ -30,16 +30,16 @@ export function HeroVideoShowcase() {
             </div>
 
             <div className="space-y-2.5">
-              <h1 className="text-4xl font-extrabold tracking-tight text-[#121629] sm:text-5xl xl:text-[3.35rem] xl:leading-[1.06]">
+              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl xl:text-[3.35rem] xl:leading-[1.06]">
                 YOUR BUSINESS NEVER MISSES A{" "}
                 <span className="bileksa-gradient-text">CALL.</span>
               </h1>
-              <p className="text-lg font-bold tracking-tight text-[#1e2547] sm:text-xl">
+              <p className="text-lg font-bold tracking-tight text-amber-200/95 sm:text-xl">
                 MEET YOUR 24/7 AI VOICE AGENT.
               </p>
             </div>
 
-            <p className="max-w-md text-base leading-relaxed text-[#434960]">
+            <p className="max-w-md text-base leading-relaxed text-slate-200">
               Answers incoming calls naturally, handles customer enquiries, qualifies leads, and
               books appointments around the clock.
             </p>

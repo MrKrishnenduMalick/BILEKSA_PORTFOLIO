@@ -68,15 +68,15 @@ export function FloatingReviewWall({
             <span>{isAttributedMode ? "Verified Reviews" : "Industry Perspectives"}</span>
           </div>
 
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#121629] sm:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
             WHAT PEOPLE SAY ABOUT BILEKSA
           </h2>
-          <p className="mt-3 text-base text-[#434960] sm:text-lg">
+          <p className="mt-3 text-base text-slate-200 sm:text-lg">
             Real perspectives. Genuine conversations. Better business experiences.
           </p>
 
           {!isAttributedMode && (
-            <p className="mx-auto mt-2.5 text-xs text-[#6c738d]">
+            <p className="mx-auto mt-2.5 text-xs text-slate-300">
               Early industry insights across real estate &amp; education—attributed reviews publish
               only with formal approval.
             </p>

@@ -1,25 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --bg-pure: #ffffff;
-  --bg-marble: #f7f6f3;
-  --bg-lavender: #f8f7fc;
-  --bg-ice: #f5f9ff;
-  --bg-peach: #fffaf5;
-
+  --bg-dark-marble: #090b12;
   --ink-primary: #111528;
   --ink-secondary: #3b4158;
   --ink-muted: #646b85;
 }
 
 html {
-  background-color: var(--bg-marble);
-  color: var(--ink-primary);
+  background-color: var(--bg-dark-marble);
+  color: #f8fafc;
 }
 
 body {
   background-color: transparent;
-  color: var(--ink-primary);
+  color: #f8fafc;
   font-family: "Plus Jakarta Sans", "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -27,7 +22,7 @@ body {
 }
 
 .bileksa-gradient-text {
-  background: linear-gradient(120deg, #00b4ff 0%, #2563eb 28%, #8b5cf6 58%, #ec4899 82%, #f97316 100%);
+  background: linear-gradient(120deg, #38bdf8 0%, #60a5fa 28%, #a78bfa 58%, #f472b6 82%, #fb923c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -37,62 +32,61 @@ body {
   background: linear-gradient(115deg, #00b4ff 0%, #2563eb 32%, #7c3aed 64%, #ec4899 86%, #f97316 100%);
 }
 
-/* White Calacatta Marble + Flowing Brushed-Gold Ribbon Fixed GPU Backdrop */
+/* Dark Obsidian / Nero Marquina Marble + Flowing Brushed-Gold Ribbon Fixed GPU Backdrop */
 .marble-gold-fixed-canvas {
   position: fixed;
   inset: 0;
   z-index: -10;
   pointer-events: none;
-  background-color: #f4f2ee;
+  background-color: #090b12;
   background-image:
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(248, 247, 252, 0.16) 50%,
-      rgba(255, 250, 245, 0.2) 100%
+      rgba(7, 9, 15, 0.32) 0%,
+      rgba(9, 11, 18, 0.22) 50%,
+      rgba(7, 9, 15, 0.36) 100%
     ),
-    url("/images/marble-gold-bg.jpg");
+    url("/images/dark-marble-gold-bg.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   transform: translateZ(0);
 }
 
-/* Section containers stay transparent so the marble & flowing gold veins shine through glass cards */
 .gold-glass-backdrop {
   background: transparent;
 }
 
-/* Fine horizontal champagne-gold ribbon divider */
+/* Luminous brushed champagne-gold ribbon divider */
 .gold-strip-line {
   height: 1.5px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(196, 148, 62, 0.4) 16%,
-    rgba(242, 206, 126, 0.95) 50%,
-    rgba(196, 148, 62, 0.4) 84%,
+    rgba(212, 168, 83, 0.4) 16%,
+    rgba(250, 222, 148, 0.92) 50%,
+    rgba(212, 168, 83, 0.4) 84%,
     transparent 100%
   );
 }
 
-/* High-pop HD frosted glass card: crisp bright rim, distinct dark hairline & deep 3D elevation */
+/* Luminous bright frosted glass card floating crisply off the dark gold marble */
 .premium-glass-card {
   position: relative;
+  color: #111528;
   background: linear-gradient(
     140deg,
-    rgba(255, 255, 255, 0.86) 0%,
-    rgba(255, 255, 255, 0.72) 55%,
-    rgba(249, 250, 255, 0.78) 100%
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.78) 55%,
+    rgba(250, 248, 243, 0.85) 100%
   );
-  backdrop-filter: blur(20px) saturate(165%);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
-  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
   box-shadow:
-    0 0 0 1px rgba(17, 21, 40, 0.08),
     inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    0 24px 54px -14px rgba(17, 21, 40, 0.2),
-    0 8px 22px -6px rgba(196, 148, 62, 0.16);
+    0 26px 60px -14px rgba(0, 0, 0, 0.55),
+    0 8px 24px -6px rgba(212, 168, 83, 0.24);
 }
 
 .premium-glass-card::after {
@@ -106,33 +100,35 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(222, 178, 92, 0.88),
+    rgba(232, 188, 98, 0.95),
     transparent
   );
   pointer-events: none;
 }
 
-/* Cool-pearl frosted tray for parent containers that hold bright inner cards */
+/* Frosted pearl-slate tray for nested workflow cards */
 .premium-glass-tray {
   position: relative;
+  color: #111528;
   background: linear-gradient(
     145deg,
-    rgba(239, 243, 252, 0.74) 0%,
-    rgba(247, 245, 252, 0.66) 100%
+    rgba(235, 240, 250, 0.88) 0%,
+    rgba(244, 242, 248, 0.82) 100%
   );
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
   box-shadow:
-    0 0 0 1px rgba(17, 21, 40, 0.08),
-    inset 0 2px 6px rgba(17, 21, 40, 0.04),
-    0 24px 52px -16px rgba(17, 21, 40, 0.18);
+    inset 0 2px 6px rgba(17, 21, 40, 0.05),
+    0 26px 58px -14px rgba(0, 0, 0, 0.52),
+    0 6px 20px -6px rgba(212, 168, 83, 0.2);
 }
 
-/* Foreground inner cards: pure bright HD white with crisp border & elevation so they pop inside trays */
+/* Foreground inner cards inside trays: pure crisp white */
 .soft-card {
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(17, 21, 40, 0.09);
+  color: #111528;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(17, 21, 40, 0.08);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 1),
     0 12px 26px -10px rgba(17, 21, 40, 0.16),
@@ -141,20 +137,20 @@ body {
 
 .floating-review-card {
   position: relative;
+  color: #111528;
   background: linear-gradient(
     140deg,
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(255, 255, 255, 0.74) 55%,
-    rgba(249, 250, 255, 0.8) 100%
+    rgba(255, 255, 255, 0.91) 0%,
+    rgba(255, 255, 255, 0.79) 55%,
+    rgba(250, 248, 243, 0.86) 100%
   );
-  backdrop-filter: blur(20px) saturate(165%);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
-  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
   box-shadow:
-    0 0 0 1px rgba(17, 21, 40, 0.08),
     inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    0 26px 58px -16px rgba(17, 21, 40, 0.22),
-    0 8px 24px -6px rgba(196, 148, 62, 0.16);
+    0 28px 62px -14px rgba(0, 0, 0, 0.56),
+    0 8px 24px -6px rgba(212, 168, 83, 0.24);
 }
 
 .floating-review-card::after {
@@ -168,7 +164,7 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(222, 178, 92, 0.9),
+    rgba(232, 188, 98, 0.95),
     transparent
   );
   pointer-events: none;
@@ -186,10 +182,10 @@ body {
   border-radius: inherit;
   background: linear-gradient(
     120deg,
-    rgba(0, 194, 255, 0.45),
-    rgba(222, 178, 92, 0.9),
-    rgba(124, 58, 237, 0.38),
-    rgba(249, 115, 22, 0.38)
+    rgba(56, 189, 248, 0.5),
+    rgba(232, 188, 98, 0.95),
+    rgba(167, 139, 250, 0.45),
+    rgba(251, 146, 60, 0.45)
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);

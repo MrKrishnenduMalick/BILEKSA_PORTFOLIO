@@ -43,11 +43,11 @@ export default async function ProjectDetailPage({
   return (
     <div className="gold-glass-backdrop">
       {/* Header */}
-      <section className="border-b border-amber-900/10 py-14 sm:py-20">
+      <section className="border-b border-amber-400/20 py-14 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#434960] hover:text-[#121629] transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-200 hover:text-white transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to All Work</span>
@@ -57,18 +57,18 @@ export default async function ProjectDetailPage({
             <span className="rounded-full bg-white px-3.5 py-1 text-xs font-bold text-blue-700 ring-1 ring-slate-900/8">
               {project.statusLabel}
             </span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#6c738d]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
               {project.industry}
             </span>
           </div>
 
-          <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#121629] sm:text-5xl">
+          <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             {project.name}
           </h1>
-          <p className="mt-1.5 text-lg font-semibold text-blue-700">
+          <p className="mt-1.5 text-lg font-semibold text-amber-200">
             {project.subtitle}
           </p>
-          <p className="mt-4 text-base text-[#434960]">{project.overview}</p>
+          <p className="mt-4 text-base text-slate-200">{project.overview}</p>
         </div>
       </section>
 
@@ -77,7 +77,7 @@ export default async function ProjectDetailPage({
         <div className="mx-auto max-w-5xl space-y-12 px-4 sm:px-6 lg:px-8">
           {/* Interactive Dashboard Preview */}
           <div className="space-y-4">
-            <h2 className="text-xl font-bold text-[#121629]">
+            <h2 className="text-xl font-bold text-white">
               Live Console &amp; Lead Dashboard Preview
             </h2>
             {project.slug === "estara" ? (
@@ -122,7 +122,7 @@ export default async function ProjectDetailPage({
 
           {/* Workflow */}
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-700">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
               <Workflow className="h-4 w-4" />
               <span>Operational Workflow</span>
             </div>
