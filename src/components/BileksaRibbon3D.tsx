@@ -1,21 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { MutableRefObject, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 interface BileksaRibbon3DProps {
   progress?: number;
+  progressRef?: MutableRefObject<number>;
   className?: string;
   reducedMotion?: boolean;
   scale?: number;
 }
 
-/**
- * Builds a flat-ribbon 3D BufferGeometry along a 3D CatmullRomCurve3 shaped like
- * the folded BILEKSA "B" ribbon with per-vertex gradient colors matching the official logo.
- */
 function buildRibbonGeometry(
   curve: THREE.CatmullRomCurve3,
   segments: number,
@@ -28,13 +25,13 @@ function buildRibbonGeometry(
   const indices: number[] = [];
 
   const stops = [
-    new THREE.Color("#00c2ff"), // cyan
-    new THREE.Color("#2563eb"), // electric blue
-    new THREE.Color("#4f46e5"), // royal blue
-    new THREE.Color("#8b5cf6"), // violet
-    new THREE.Color("#ec4899"), // magenta
-    new THREE.Color("#f97316"), // orange
-    new THREE.Color("#facc15"), // yellow
+    new THREE.Color("#00c2ff"),
+    new THREE.Color("#2563eb"),
+    new THREE.Color("#4f46e5"),
+    new THREE.Color("#8b5cf6"),
+    new THREE.Color("#ec4899"),
+    new THREE.Color("#f97316"),
+    new THREE.Color("#facc15"),
   ];
 
   const sampleColor = (t: number) => {
@@ -44,7 +41,6 @@ function buildRibbonGeometry(
     return stops[idx].clone().lerp(stops[idx + 1], frac);
   };
 
-  // Cross-section rectangle (4 vertices per ring) oriented along normal (width) and binormal (thickness)
   const halfW = width * 0.5;
   const halfT = thickness * 0.5;
 
@@ -76,10 +72,11 @@ function buildRibbonGeometry(
     ];
 
     for (const [ox, oy] of offsets) {
-      const vx = p.x + wDir.x * ox + tDir.x * oy;
-      const vy = p.y + wDir.y * ox + tDir.y * oy;
-      const vz = p.z + wDir.z * ox + tDir.z * oy;
-      positions.push(vx, vy, vz);
+      positions.push(
+        p.x + wDir.x * ox + tDir.x * oy,
+        p.y + wDir.y * ox + tDir.y * oy,
+        p.z + wDir.z * ox + tDir.z * oy
+      );
       colors.push(col.r, col.g, col.b);
     }
   }
@@ -89,11 +86,7 @@ function buildRibbonGeometry(
     const b = (i + 1) * 4;
     for (let side = 0; side < 4; side++) {
       const nextSide = (side + 1) % 4;
-      const v0 = a + side;
-      const v1 = a + nextSide;
-      const v2 = b + nextSide;
-      const v3 = b + side;
-      indices.push(v0, v1, v2, v0, v2, v3);
+      indices.push(a + side, a + nextSide, b + nextSide, a + side, b + nextSide, b + side);
     }
   }
 
@@ -107,17 +100,18 @@ function buildRibbonGeometry(
 
 function RibbonMesh({
   progress = 0.5,
+  progressRef,
   reducedMotion = false,
   baseScale = 1,
 }: {
   progress: number;
+  progressRef?: MutableRefObject<number>;
   reducedMotion: boolean;
   baseScale: number;
 }) {
   const groupRef = useRef<THREE.Group>(null);
 
   const geometry = useMemo(() => {
-    // Sculpted 3D "B" continuous folded ribbon curve
     const points = [
       new THREE.Vector3(-0.78, -1.05, -0.05),
       new THREE.Vector3(-0.56, 0.05, -0.18),
@@ -133,7 +127,7 @@ function RibbonMesh({
       new THREE.Vector3(-0.22, 0.22, -0.04),
     ];
     const curve = new THREE.CatmullRomCurve3(points, false, "catmullrom", 0.45);
-    return buildRibbonGeometry(curve, 220, 0.36, 0.085);
+    return buildRibbonGeometry(curve, 160, 0.36, 0.085);
   }, []);
 
   useEffect(() => {
@@ -144,15 +138,17 @@ function RibbonMesh({
 
   useFrame((state, delta) => {
     if (!groupRef.current) return;
+    const rawP = progressRef ? progressRef.current : progress;
+    const p = Math.min(1, Math.max(0, (rawP - 0.6) / 0.4));
     const t = state.clock.getElapsedTime();
-    const targetRotY = -0.35 + progress * Math.PI * 1.15 + (reducedMotion ? 0 : Math.sin(t * 0.65) * 0.14);
-    const targetRotX = 0.12 + Math.cos(progress * Math.PI) * 0.14 + (reducedMotion ? 0 : Math.cos(t * 0.45) * 0.06);
-    const targetScale = baseScale * (0.9 + Math.sin(progress * Math.PI) * 0.12);
+    const targetRotY = -0.35 + p * Math.PI * 1.15 + (reducedMotion ? 0 : Math.sin(t * 0.65) * 0.14);
+    const targetRotX = 0.12 + Math.cos(p * Math.PI) * 0.12 + (reducedMotion ? 0 : Math.cos(t * 0.45) * 0.05);
+    const targetScale = baseScale * (0.9 + Math.sin(p * Math.PI) * 0.1);
 
-    const lerpFactor = reducedMotion ? 1 : Math.min(1, delta * 5);
+    const lerpFactor = reducedMotion ? 1 : Math.min(1, delta * 6);
     groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, lerpFactor);
     groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotX, lerpFactor);
-    groupRef.current.position.y = reducedMotion ? 0 : Math.sin(t * 0.9) * 0.06;
+    groupRef.current.position.y = reducedMotion ? 0 : Math.sin(t * 0.9) * 0.05;
     groupRef.current.scale.setScalar(
       THREE.MathUtils.lerp(groupRef.current.scale.x, targetScale, lerpFactor)
     );
@@ -160,14 +156,14 @@ function RibbonMesh({
 
   return (
     <group ref={groupRef}>
-      <mesh geometry={geometry} castShadow receiveShadow>
+      <mesh geometry={geometry}>
         <meshPhysicalMaterial
           vertexColors
-          roughness={0.16}
-          metalness={0.12}
-          clearcoat={1}
-          clearcoatRoughness={0.1}
-          reflectivity={0.9}
+          roughness={0.18}
+          metalness={0.14}
+          clearcoat={0.95}
+          clearcoatRoughness={0.12}
+          reflectivity={0.85}
           side={THREE.DoubleSide}
         />
       </mesh>
@@ -177,6 +173,7 @@ function RibbonMesh({
 
 export function BileksaRibbon3D({
   progress = 0.5,
+  progressRef,
   className = "",
   reducedMotion = false,
   scale = 1,
@@ -196,7 +193,6 @@ export function BileksaRibbon3D({
   if (!webglReady) {
     return (
       <div className={`flex items-center justify-center ${className}`}>
-        {/* Fallback clean official emblem */}
         <Image
           src="/images/bileksa-logo.png"
           alt="BILEKSA 3D Ribbon Emblem"
@@ -211,16 +207,21 @@ export function BileksaRibbon3D({
   return (
     <div className={`relative w-full h-full ${className}`} aria-label="BILEKSA 3D Ribbon Logo">
       <Canvas
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
         camera={{ position: [0, 0, 4.1], fov: 40 }}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       >
         <ambientLight intensity={1.45} color="#ffffff" />
         <directionalLight position={[4, 5, 5]} intensity={1.8} color="#ffffff" />
-        <directionalLight position={[-4, 2, 3]} intensity={1.2} color="#a5f3fc" />
-        <pointLight position={[3, -3, 2]} intensity={1.4} color="#fbcfe8" />
-        <pointLight position={[0, -4, 3]} intensity={1.1} color="#fed7aa" />
-        <RibbonMesh progress={progress} reducedMotion={reducedMotion} baseScale={scale} />
+        <directionalLight position={[-4, 2, 3]} intensity={1.1} color="#a5f3fc" />
+        <pointLight position={[3, -3, 2]} intensity={1.3} color="#fde68a" />
+        <pointLight position={[0, -4, 3]} intensity={1.0} color="#fed7aa" />
+        <RibbonMesh
+          progress={progress}
+          progressRef={progressRef}
+          reducedMotion={reducedMotion}
+          baseScale={scale}
+        />
       </Canvas>
     </div>
   );

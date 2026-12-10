@@ -10,19 +10,12 @@
   --ink-secondary: #434960;
   --ink-muted: #6c738d;
 
+  --gold-soft: rgba(212, 168, 83, 0.24);
+  --gold-bright: rgba(234, 189, 102, 0.55);
   --border-subtle: rgba(18, 22, 41, 0.08);
-  --border-hover: rgba(59, 130, 246, 0.28);
-
-  --accent-cyan: #00c2ff;
-  --accent-blue: #2563eb;
-  --accent-violet: #7c3aed;
-  --accent-magenta: #d946ef;
-  --accent-orange: #f97316;
-  --accent-yellow: #facc15;
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg-pure);
   color: var(--ink-primary);
 }
@@ -47,6 +40,90 @@ body {
   background: linear-gradient(115deg, #00b4ff 0%, #2563eb 32%, #7c3aed 64%, #ec4899 86%, #f97316 100%);
 }
 
+/* Zero-repaint radial ambient backdrop + delicate champagne-gold diagonal architectural strips */
+.gold-glass-backdrop {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(
+      118deg,
+      transparent 0%,
+      transparent 28%,
+      rgba(229, 190, 114, 0.09) 28.4%,
+      rgba(248, 224, 168, 0.16) 29.2%,
+      rgba(229, 190, 114, 0.06) 30%,
+      transparent 30.5%,
+      transparent 66%,
+      rgba(218, 174, 92, 0.08) 66.3%,
+      rgba(248, 224, 168, 0.14) 67.1%,
+      transparent 67.8%
+    ),
+    radial-gradient(circle at 18% 15%, rgba(224, 238, 255, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 84% 22%, rgba(243, 232, 255, 0.58) 0%, transparent 42%),
+    radial-gradient(circle at 60% 85%, rgba(255, 240, 224, 0.6) 0%, transparent 46%);
+}
+
+/* Fine horizontal golden ribbon strip accent */
+.gold-strip-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 168, 83, 0.45) 25%,
+    rgba(246, 214, 145, 0.85) 50%,
+    rgba(212, 168, 83, 0.45) 75%,
+    transparent 100%
+  );
+}
+
+/* Luxury light frosted-glass card with subtle champagne-gold rim */
+.premium-glass-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 253, 248, 0.78) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 168, 83, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 20px 46px -22px rgba(24, 30, 62, 0.14),
+    0 4px 14px -4px rgba(212, 168, 83, 0.08);
+}
+
+.premium-glass-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(234, 189, 102, 0.65),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.soft-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 252, 247, 0.84) 100%);
+  border: 1px solid rgba(212, 168, 83, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 12px 32px -16px rgba(18, 22, 41, 0.1),
+    0 2px 8px -2px rgba(212, 168, 83, 0.06);
+}
+
+.floating-review-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 252, 246, 0.88) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 168, 83, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 24px 54px -20px rgba(31, 41, 88, 0.12),
+    0 4px 16px -4px rgba(212, 168, 83, 0.1);
+}
+
 .bileksa-gradient-border {
   position: relative;
 }
@@ -57,28 +134,18 @@ body {
   inset: 0;
   padding: 1px;
   border-radius: inherit;
-  background: linear-gradient(120deg, rgba(0, 194, 255, 0.45), rgba(124, 58, 237, 0.4), rgba(249, 115, 22, 0.4));
+  background: linear-gradient(
+    120deg,
+    rgba(0, 194, 255, 0.4),
+    rgba(218, 174, 92, 0.55),
+    rgba(124, 58, 237, 0.35),
+    rgba(249, 115, 22, 0.35)
+  );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-}
-
-.soft-card {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--border-subtle);
-  box-shadow:
-    0 4px 24px -6px rgba(18, 22, 41, 0.05),
-    0 1px 3px rgba(18, 22, 41, 0.03);
-}
-
-.floating-review-card {
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(18, 22, 41, 0.06);
-  box-shadow:
-    0 24px 60px -18px rgba(31, 41, 88, 0.12),
-    0 6px 20px -6px rgba(18, 22, 41, 0.05);
 }
 
 @keyframes voiceWave {
@@ -96,9 +163,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .voice-bar {
     animation: none;
     transform: scaleY(0.65);
