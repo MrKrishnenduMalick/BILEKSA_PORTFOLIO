@@ -6,7 +6,6 @@ import {
   FinalCtaSection,
   IndustrySolutionsSection,
   OurProcessSection,
-  SelectedWorkSection,
 } from "@/components/HomeSections";
 
 export default function HomePage() {
@@ -16,7 +15,6 @@ export default function HomePage() {
       <BusinessProblemSection />
       <CapabilitiesSection />
       <IndustrySolutionsSection />
-      <SelectedWorkSection />
       <FloatingReviewWall />
       <OurProcessSection />
       <FinalCtaSection />
