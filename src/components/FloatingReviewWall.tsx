@@ -57,7 +57,7 @@ export function FloatingReviewWall({
     <section
       id="perspectives"
       ref={sectionRef}
-      className="gold-glass-backdrop relative overflow-hidden bg-white py-20 sm:py-28"
+      className="gold-glass-backdrop relative overflow-hidden py-20 sm:py-28"
     >
       <div className="gold-strip-line absolute inset-x-0 top-0" />
 

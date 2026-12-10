@@ -41,7 +41,7 @@ export default async function ProjectDetailPage({
   if (!project) notFound();
 
   return (
-    <div className="gold-glass-backdrop bg-white">
+    <div className="gold-glass-backdrop">
       {/* Header */}
       <section className="border-b border-amber-900/10 py-14 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

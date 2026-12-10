@@ -50,7 +50,7 @@ const ABOUT_BLOCKS = [
 
 export default function AboutPage() {
   return (
-    <div className="gold-glass-backdrop bg-white">
+    <div className="gold-glass-backdrop">
       {/* Editorial Hero */}
       <section className="relative border-b border-amber-900/10 py-16 sm:py-22">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

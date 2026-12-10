@@ -26,7 +26,7 @@ const QUICK_HIGHLIGHTS: Record<string, { label: string; value: string }[]> = {
 
 export default function WorkPage() {
   return (
-    <div className="gold-glass-backdrop bg-white">
+    <div className="gold-glass-backdrop">
       {/* Opening Header */}
       <section className="relative border-b border-amber-900/10 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -122,7 +122,7 @@ export default function WorkPage() {
       {/* Solution Showcases */}
       <section
         id="solutions"
-        className="relative bg-white/75 py-16 sm:py-20"
+        className="relative py-16 sm:py-20"
       >
         <div className="gold-strip-line absolute inset-x-0 top-0" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

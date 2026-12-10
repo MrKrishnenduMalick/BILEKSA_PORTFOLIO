@@ -2,7 +2,7 @@
 
 :root {
   --bg-pure: #ffffff;
-  --bg-marble: #faf9f6;
+  --bg-marble: #f7f6f3;
   --bg-lavender: #f8f7fc;
   --bg-ice: #f5f9ff;
   --bg-peach: #fffaf5;
@@ -10,9 +10,6 @@
   --ink-primary: #111528;
   --ink-secondary: #3b4158;
   --ink-muted: #646b85;
-
-  --gold-hairline: rgba(206, 160, 74, 0.48);
-  --gold-sheen: rgba(246, 214, 138, 0.85);
 }
 
 html {
@@ -21,7 +18,7 @@ html {
 }
 
 body {
-  background-color: var(--bg-marble);
+  background-color: transparent;
   color: var(--ink-primary);
   font-family: "Plus Jakarta Sans", "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -40,80 +37,62 @@ body {
   background: linear-gradient(115deg, #00b4ff 0%, #2563eb 32%, #7c3aed 64%, #ec4899 86%, #f97316 100%);
 }
 
-/* Crisp White Calacatta Marble + Rich Champagne-Gold Inlaid Strips */
-.gold-glass-backdrop {
-  background-color: #fbfaf7;
+/* White Calacatta Marble + Flowing Brushed-Gold Ribbon Fixed GPU Backdrop */
+.marble-gold-fixed-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background-color: #f4f2ee;
   background-image:
-    /* Primary brushed champagne-gold architectural strips */
     linear-gradient(
-      124deg,
-      transparent 0%,
-      transparent 20.4%,
-      rgba(204, 156, 68, 0.22) 20.6%,
-      rgba(248, 224, 158, 0.62) 21.05%,
-      rgba(204, 156, 68, 0.18) 21.45%,
-      transparent 21.7%,
-      transparent 56.8%,
-      rgba(204, 156, 68, 0.2) 57%,
-      rgba(248, 224, 158, 0.56) 57.45%,
-      rgba(204, 156, 68, 0.16) 57.85%,
-      transparent 58.1%,
-      transparent 82.6%,
-      rgba(204, 156, 68, 0.18) 82.8%,
-      rgba(248, 224, 158, 0.5) 83.25%,
-      transparent 83.6%
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(248, 247, 252, 0.16) 50%,
+      rgba(255, 250, 245, 0.2) 100%
     ),
-    /* Secondary mineral marble & delicate gold cross-veins */
-    linear-gradient(
-      36deg,
-      transparent 0%,
-      transparent 36%,
-      rgba(138, 142, 160, 0.1) 36.4%,
-      rgba(222, 180, 96, 0.28) 36.75%,
-      transparent 37.2%,
-      transparent 72%,
-      rgba(138, 142, 160, 0.08) 72.4%,
-      rgba(222, 180, 96, 0.24) 72.75%,
-      transparent 73.2%
-    ),
-    /* White marble veining clouds so frosted glass visibly refracts depth */
-    radial-gradient(ellipse 68% 44% at 14% 18%, rgba(212, 218, 234, 0.55) 0%, transparent 64%),
-    radial-gradient(ellipse 56% 48% at 84% 26%, rgba(228, 220, 242, 0.5) 0%, transparent 62%),
-    radial-gradient(ellipse 64% 48% at 48% 72%, rgba(242, 228, 206, 0.58) 0%, transparent 65%),
-    radial-gradient(ellipse 54% 42% at 86% 84%, rgba(214, 230, 248, 0.52) 0%, transparent 60%);
+    url("/images/marble-gold-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: translateZ(0);
 }
 
-/* Fine horizontal golden strip divider */
+/* Section containers stay transparent so the marble & flowing gold veins shine through glass cards */
+.gold-glass-backdrop {
+  background: transparent;
+}
+
+/* Fine horizontal champagne-gold ribbon divider */
 .gold-strip-line {
   height: 1.5px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(206, 160, 74, 0.45) 16%,
-    rgba(248, 221, 148, 0.98) 50%,
-    rgba(206, 160, 74, 0.45) 84%,
+    rgba(196, 148, 62, 0.4) 16%,
+    rgba(242, 206, 126, 0.95) 50%,
+    rgba(196, 148, 62, 0.4) 84%,
     transparent 100%
   );
 }
 
-/* High-pop HD frosted glass card with crisp white inner bevel, champagne-gold border & 3D lift */
+/* High-pop HD frosted glass card: crisp bright rim, distinct dark hairline & deep 3D elevation */
 .premium-glass-card {
   position: relative;
   background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.84) 0%,
-    rgba(255, 255, 255, 0.58) 52%,
-    rgba(252, 248, 240, 0.72) 100%
+    140deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.72) 55%,
+    rgba(249, 250, 255, 0.78) 100%
   );
   backdrop-filter: blur(20px) saturate(165%);
   -webkit-backdrop-filter: blur(20px) saturate(165%);
-  border: 1px solid rgba(206, 160, 74, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(206, 160, 74, 0.2),
-    0 24px 56px -16px rgba(18, 24, 54, 0.18),
-    0 8px 22px -6px rgba(206, 160, 74, 0.18),
-    0 1px 3px rgba(18, 22, 41, 0.06);
+    0 0 0 1px rgba(17, 21, 40, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 24px 54px -14px rgba(17, 21, 40, 0.2),
+    0 8px 22px -6px rgba(196, 148, 62, 0.16);
 }
 
 .premium-glass-card::after {
@@ -122,48 +101,60 @@ body {
   top: 0;
   left: 10%;
   right: 10%;
-  height: 1.5px;
+  height: 2px;
+  border-radius: 9999px;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(248, 218, 142, 0.95),
+    rgba(222, 178, 92, 0.88),
     transparent
   );
   pointer-events: none;
 }
 
-.soft-card {
+/* Cool-pearl frosted tray for parent containers that hold bright inner cards */
+.premium-glass-tray {
+  position: relative;
   background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.86) 0%,
-    rgba(255, 255, 255, 0.64) 55%,
-    rgba(252, 248, 240, 0.76) 100%
+    145deg,
+    rgba(239, 243, 252, 0.74) 0%,
+    rgba(247, 245, 252, 0.66) 100%
   );
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  border: 1px solid rgba(206, 160, 74, 0.38);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-    0 16px 38px -14px rgba(18, 24, 54, 0.14),
-    0 4px 14px -4px rgba(206, 160, 74, 0.14);
+    0 0 0 1px rgba(17, 21, 40, 0.08),
+    inset 0 2px 6px rgba(17, 21, 40, 0.04),
+    0 24px 52px -16px rgba(17, 21, 40, 0.18);
+}
+
+/* Foreground inner cards: pure bright HD white with crisp border & elevation so they pop inside trays */
+.soft-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(17, 21, 40, 0.09);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 12px 26px -10px rgba(17, 21, 40, 0.16),
+    0 2px 8px -2px rgba(196, 148, 62, 0.12);
 }
 
 .floating-review-card {
   position: relative;
   background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.86) 0%,
-    rgba(255, 255, 255, 0.6) 52%,
-    rgba(252, 248, 240, 0.74) 100%
+    140deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.74) 55%,
+    rgba(249, 250, 255, 0.8) 100%
   );
   backdrop-filter: blur(20px) saturate(165%);
   -webkit-backdrop-filter: blur(20px) saturate(165%);
-  border: 1px solid rgba(206, 160, 74, 0.46);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(206, 160, 74, 0.18),
-    0 28px 60px -16px rgba(24, 32, 72, 0.19),
-    0 8px 24px -6px rgba(206, 160, 74, 0.18);
+    0 0 0 1px rgba(17, 21, 40, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 26px 58px -16px rgba(17, 21, 40, 0.22),
+    0 8px 24px -6px rgba(196, 148, 62, 0.16);
 }
 
 .floating-review-card::after {
@@ -172,11 +163,12 @@ body {
   top: 0;
   left: 12%;
   right: 12%;
-  height: 1.5px;
+  height: 2px;
+  border-radius: 9999px;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(248, 218, 142, 0.95),
+    rgba(222, 178, 92, 0.9),
     transparent
   );
   pointer-events: none;
@@ -190,14 +182,14 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  padding: 1px;
+  padding: 1.5px;
   border-radius: inherit;
   background: linear-gradient(
     120deg,
-    rgba(0, 194, 255, 0.42),
-    rgba(225, 185, 105, 0.85),
-    rgba(124, 58, 237, 0.35),
-    rgba(249, 115, 22, 0.35)
+    rgba(0, 194, 255, 0.45),
+    rgba(222, 178, 92, 0.9),
+    rgba(124, 58, 237, 0.38),
+    rgba(249, 115, 22, 0.38)
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);

@@ -216,7 +216,7 @@ export function BusinessProblemSection() {
         </div>
 
         {/* Solution Workflow */}
-        <div className="premium-glass-card mt-12 rounded-[2rem] p-6 sm:p-8">
+        <div className="premium-glass-tray mt-12 rounded-[2rem] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-lg font-bold text-[#121629] sm:text-xl">
               From incoming call to booked opportunity
