@@ -3,9 +3,6 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -44,8 +41,6 @@ const BileksaRibbon3D = dynamic(
   }
 );
 
-gsap.registerPlugin(ScrollTrigger);
-
 const PAIN_POINTS = [
   "Missed calls after hours",
   "Long wait times for simple answers",
@@ -68,37 +63,37 @@ const CAPABILITIES = [
     title: "24/7 Availability",
     desc: "Active nights, weekends, and peak call hours.",
     icon: Clock,
-    tint: "bg-[#F5F9FF] text-blue-600",
+    tint: "bg-sky-500/15 text-sky-300 ring-1 ring-sky-400/30",
   },
   {
     title: "Answers Incoming Calls",
     desc: "Picks up every ring in your brand voice.",
     icon: PhoneCall,
-    tint: "bg-[#F8F7FC] text-violet-600",
+    tint: "bg-violet-500/15 text-violet-300 ring-1 ring-violet-400/30",
   },
   {
     title: "Natural Conversations",
     desc: "Polite, fluid spoken dialogue with zero robotic menus.",
     icon: MessageSquareText,
-    tint: "bg-[#FFFAF5] text-orange-600",
+    tint: "bg-amber-500/15 text-amber-300 ring-1 ring-amber-400/30",
   },
   {
     title: "Handles Customer Enquiries",
     desc: "Shares verified facts tailored to your business.",
     icon: ShieldCheck,
-    tint: "bg-[#F5F9FF] text-sky-600",
+    tint: "bg-cyan-500/15 text-cyan-300 ring-1 ring-cyan-400/30",
   },
   {
     title: "Captures & Qualifies Leads",
     desc: "Logs contact details, budget, and intent automatically.",
     icon: UserCheck,
-    tint: "bg-[#F8F7FC] text-fuchsia-600",
+    tint: "bg-fuchsia-500/15 text-fuchsia-300 ring-1 ring-fuchsia-400/30",
   },
   {
     title: "Books Appointments & Visits",
     desc: "Schedules site visits, callbacks, and consultations.",
     icon: CalendarCheck2,
-    tint: "bg-[#FFFAF5] text-amber-600",
+    tint: "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/30",
   },
 ];
 
@@ -114,7 +109,7 @@ const INDUSTRIES = [
   {
     title: "REAL ESTATE",
     image: "/images/industry-real-estate.jpg",
-    accent: "text-blue-700",
+    accent: "text-sky-300",
     points: [
       "Property enquiries",
       "Buyer qualification",
@@ -126,7 +121,7 @@ const INDUSTRIES = [
   {
     title: "EDUCATION",
     image: "/images/industry-education.jpg",
-    accent: "text-violet-700",
+    accent: "text-violet-300",
     points: [
       "Admissions enquiries",
       "Course information",
@@ -138,7 +133,7 @@ const INDUSTRIES = [
   {
     title: "SERVICE BUSINESSES",
     image: "/images/industry-services.jpg",
-    accent: "text-orange-700",
+    accent: "text-amber-300",
     points: [
       "Incoming service calls",
       "Customer enquiries",
@@ -158,46 +153,23 @@ const PROCESS_STAGES = [
 ];
 
 export function BusinessProblemSection() {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced || !ref.current) return;
-    const ctx = gsap.context(() => {
-      gsap.from(".workflow-node", {
-        y: 18,
-        opacity: 0,
-        duration: 0.45,
-        stagger: 0.06,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".workflow-grid",
-          start: "top 82%",
-          once: true,
-        },
-      });
-    }, ref);
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
       id="how-it-works"
-      ref={ref}
       className="gold-glass-backdrop relative py-20 sm:py-24"
     >
       <div className="gold-strip-line absolute inset-x-0 top-0" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5 space-y-4">
-            <span className="premium-glass-card inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-amber-800">
-              <PhoneMissed className="h-3.5 w-3.5 text-orange-500" />
+            <span className="premium-glass-card inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-amber-200">
+              <PhoneMissed className="h-3.5 w-3.5 text-amber-300" />
               <span>Why Businesses Miss Calls</span>
             </span>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-4xl">
               CUSTOMERS CALL. YOUR AI ANSWERS.
             </h2>
-            <p className="text-base text-slate-200">
+            <p className="text-base text-slate-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]">
               Turn every missed ring into a calm, qualified conversation.
             </p>
           </div>
@@ -206,9 +178,9 @@ export function BusinessProblemSection() {
             {PAIN_POINTS.map((point) => (
               <div
                 key={point}
-                className="premium-glass-card inline-flex items-center gap-2.5 rounded-2xl px-4 py-3 text-sm font-semibold text-[#121629]"
+                className="premium-glass-card inline-flex items-center gap-2.5 rounded-2xl px-4 py-3 text-sm font-semibold text-white"
               >
-                <span className="h-2 w-2 rounded-full bg-amber-500" />
+                <span className="h-2 w-2 rounded-full bg-amber-400" />
                 <span>{point}</span>
               </div>
             ))}
@@ -218,34 +190,34 @@ export function BusinessProblemSection() {
         {/* Solution Workflow */}
         <div className="premium-glass-tray mt-12 rounded-[2rem] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-lg font-bold text-[#121629] sm:text-xl">
+            <h3 className="text-lg font-bold text-white sm:text-xl">
               From incoming call to booked opportunity
             </h3>
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6c738d]">
-              <Workflow className="h-4 w-4 text-blue-600" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-200">
+              <Workflow className="h-4 w-4 text-sky-300" />
               <span>Automated Voice Flow</span>
             </span>
           </div>
 
-          <div className="workflow-grid mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-6">
+          <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-6">
             {SOLUTION_WORKFLOW.map((item, i) => (
               <div
                 key={item.step}
-                className="workflow-node soft-card flex flex-col justify-between rounded-2xl p-4"
+                className="soft-card flex flex-col justify-between rounded-2xl p-4 transition-transform hover:-translate-y-0.5"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold bileksa-gradient-text">
                     {item.step}
                   </span>
                   {i < SOLUTION_WORKFLOW.length - 1 && (
-                    <ArrowRight className="hidden lg:block h-3.5 w-3.5 text-amber-500/60" />
+                    <ArrowRight className="hidden lg:block h-3.5 w-3.5 text-amber-300/70" />
                   )}
                 </div>
                 <div className="mt-3">
-                  <div className="text-xs font-extrabold tracking-wide text-[#121629]">
+                  <div className="text-xs font-extrabold tracking-wide text-white">
                     {item.label}
                   </div>
-                  <p className="mt-0.5 text-[11px] text-[#6c738d]">{item.sub}</p>
+                  <p className="mt-0.5 text-[11px] text-slate-300">{item.sub}</p>
                 </div>
               </div>
             ))}
@@ -265,11 +237,11 @@ export function CapabilitiesSection() {
       <div className="gold-strip-line absolute inset-x-0 top-0" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="premium-glass-card inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-violet-700">
-            <Headphones className="h-3.5 w-3.5" />
+          <span className="premium-glass-card inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-amber-200">
+            <Headphones className="h-3.5 w-3.5 text-violet-300" />
             <span>Capabilities</span>
           </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-5xl">
             MORE THAN ANSWERING CALLS.
           </h2>
         </div>
@@ -287,23 +259,23 @@ export function CapabilitiesSection() {
                 >
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 text-lg font-bold text-[#121629]">{cap.title}</h3>
-                <p className="mt-1.5 text-sm text-[#434960]">{cap.desc}</p>
+                <h3 className="mt-4 text-lg font-bold text-white">{cap.title}</h3>
+                <p className="mt-1.5 text-sm text-slate-300">{cap.desc}</p>
               </div>
             );
           })}
         </div>
 
         <div className="premium-glass-card mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl px-6 py-4">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#121629]">
-            <Layers className="h-4 w-4 text-amber-600" />
+          <div className="flex items-center gap-2 text-sm font-bold text-white">
+            <Layers className="h-4 w-4 text-amber-300" />
             <span>Built-in Operational Integrations</span>
           </div>
           <div className="flex flex-wrap gap-2">
             {SUPPORTING_CAPABILITIES.map((item) => (
               <span
                 key={item}
-                className="rounded-full border border-amber-900/12 bg-white/90 px-3.5 py-1 text-xs font-semibold text-[#121629]"
+                className="rounded-full border border-amber-300/30 bg-white/8 px-3.5 py-1 text-xs font-semibold text-slate-100"
               >
                 {item}
               </span>
@@ -322,10 +294,10 @@ export function IndustrySolutionsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="premium-glass-card inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">
+            <span className="premium-glass-card inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-amber-200">
               <span>Industries</span>
             </span>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-5xl">
               ONE VOICE. DIFFERENT BUSINESS NEEDS.
             </h2>
           </div>
@@ -355,7 +327,7 @@ export function IndustrySolutionsSection() {
                     {ind.points.map((pt) => (
                       <li
                         key={pt}
-                        className="flex items-center gap-2.5 text-sm font-medium text-[#121629]"
+                        className="flex items-center gap-2.5 text-sm font-medium text-slate-100"
                       >
                         <span className="h-1.5 w-1.5 rounded-full bileksa-gradient-bg" />
                         <span>{pt}</span>
@@ -367,7 +339,7 @@ export function IndustrySolutionsSection() {
               <div className="px-6 pb-6">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#121629] hover:text-blue-600 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-200 hover:text-white transition-colors"
                 >
                   <span>Book demo</span>
                   <ArrowRight className="h-4 w-4" />
@@ -394,46 +366,44 @@ export function SelectedWorkSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="premium-glass-card inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#121629]">
-              <Sparkles className="h-3.5 w-3.5 text-amber-600" />
+            <span className="premium-glass-card inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-amber-200">
+              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
               <span>Selected Work</span>
             </span>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#121629] sm:text-5xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
               REAL PROJECTS. PRACTICAL VOICE AI.
             </h2>
           </div>
           <Link
             href="/work"
-            className="premium-glass-card inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-[#121629] transition-transform hover:-translate-y-0.5"
+            className="premium-glass-card inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
           >
             <span>Explore Full Portfolio</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        {/* Flagship Interactive Dashboards: ESTARA & Adamas AI */}
         <div className="mt-12 space-y-8">
-          {/* ESTARA */}
           <article className="premium-glass-card overflow-hidden rounded-[2rem] p-6 sm:p-8">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-4 space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-200/80">
+                  <span className="rounded-full bg-sky-500/15 px-3 py-1 text-xs font-bold text-sky-300 ring-1 ring-sky-400/30">
                     {estara.statusLabel}
                   </span>
-                  <span className="text-xs font-semibold text-[#6c738d]">
+                  <span className="text-xs font-semibold text-slate-300">
                     {estara.industry}
                   </span>
                 </div>
                 <div>
-                  <h3 className="text-3xl font-bold tracking-tight text-[#121629]">
+                  <h3 className="text-3xl font-bold tracking-tight text-white">
                     {estara.name}
                   </h3>
-                  <p className="mt-1 text-sm font-semibold text-blue-700">
+                  <p className="mt-1 text-sm font-semibold text-sky-300">
                     {estara.subtitle}
                   </p>
                 </div>
-                <p className="text-sm text-[#434960]">
+                <p className="text-sm text-slate-300">
                   Qualifies property buyers, enforces strict budgets, and sends visit-ready leads
                   to your sales dashboard.
                 </p>
@@ -441,7 +411,7 @@ export function SelectedWorkSection() {
                   {["1,182 Listings", "4 Languages", "Site Visit Booking", "Fact-Checked"].map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#121629] ring-1 ring-slate-900/8"
+                      className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-slate-100 ring-1 ring-white/15"
                     >
                       {tag}
                     </span>
@@ -464,7 +434,6 @@ export function SelectedWorkSection() {
             </div>
           </article>
 
-          {/* Adamas AI */}
           <article className="premium-glass-card overflow-hidden rounded-[2rem] p-6 sm:p-8">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-8 order-2 lg:order-1">
@@ -473,22 +442,22 @@ export function SelectedWorkSection() {
 
               <div className="lg:col-span-4 order-1 lg:order-2 space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-bold text-violet-700 ring-1 ring-violet-200/80">
+                  <span className="rounded-full bg-violet-500/15 px-3 py-1 text-xs font-bold text-violet-300 ring-1 ring-violet-400/30">
                     {adamas.statusLabel}
                   </span>
-                  <span className="text-xs font-semibold text-[#6c738d]">
+                  <span className="text-xs font-semibold text-slate-300">
                     {adamas.industry}
                   </span>
                 </div>
                 <div>
-                  <h3 className="text-3xl font-bold tracking-tight text-[#121629]">
+                  <h3 className="text-3xl font-bold tracking-tight text-white">
                     {adamas.name}
                   </h3>
-                  <p className="mt-1 text-sm font-semibold text-violet-700">
+                  <p className="mt-1 text-sm font-semibold text-violet-300">
                     {adamas.subtitle}
                   </p>
                 </div>
-                <p className="text-sm text-[#434960]">
+                <p className="text-sm text-slate-300">
                   Guides students and parents on courses, eligibility, fees, and campus hostel facts
                   while logging admissions callbacks.
                 </p>
@@ -496,7 +465,7 @@ export function SelectedWorkSection() {
                   {["30 Vapi Tools", "2,096 Scenarios", "EN / HI / Hinglish", "Callback Queue"].map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#121629] ring-1 ring-slate-900/8"
+                      className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-slate-100 ring-1 ring-white/15"
                     >
                       {tag}
                     </span>
@@ -505,7 +474,7 @@ export function SelectedWorkSection() {
                 <div className="pt-1">
                   <Link
                     href="/work/adamas-ai"
-                    className="premium-glass-card inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-[#121629] hover:border-violet-300"
+                    className="premium-glass-card inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white hover:border-violet-300"
                   >
                     <span>Adamas AI Case Study</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -516,7 +485,6 @@ export function SelectedWorkSection() {
           </article>
         </div>
 
-        {/* Solution Blueprints */}
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {SOLUTION_SHOWCASES.map((item) => (
             <div
@@ -525,15 +493,15 @@ export function SelectedWorkSection() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-700 ring-1 ring-blue-100">
+                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200 ring-1 ring-amber-300/30">
                     {item.statusLabel}
                   </span>
-                  <span className="text-[11px] font-medium text-[#6c738d]">
+                  <span className="text-[11px] font-medium text-slate-300">
                     {item.categoryLabel}
                   </span>
                 </div>
-                <h4 className="mt-3.5 text-base font-bold text-[#121629]">{item.title}</h4>
-                <p className="mt-1.5 text-xs text-[#434960]">{item.outcome}</p>
+                <h4 className="mt-3.5 text-base font-bold text-white">{item.title}</h4>
+                <p className="mt-1.5 text-xs text-slate-300">{item.outcome}</p>
               </div>
             </div>
           ))}
@@ -549,11 +517,11 @@ export function OurProcessSection() {
       <div className="gold-strip-line absolute inset-x-0 top-0" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="premium-glass-card inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">
-            <RefreshCw className="h-3.5 w-3.5" />
+          <span className="premium-glass-card inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-amber-200">
+            <RefreshCw className="h-3.5 w-3.5 text-sky-300" />
             <span>Our Process</span>
           </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-5xl">
             FROM THE FIRST CALL TO A SMARTER BUSINESS.
           </h2>
         </div>
@@ -570,8 +538,8 @@ export function OurProcessSection() {
                 </span>
                 <span className="gold-strip-line flex-1" />
               </div>
-              <h3 className="mt-3.5 text-lg font-bold text-[#121629]">{stage.title}</h3>
-              <p className="mt-1.5 text-sm text-[#434960]">{stage.desc}</p>
+              <h3 className="mt-3.5 text-lg font-bold text-white">{stage.title}</h3>
+              <p className="mt-1.5 text-sm text-slate-300">{stage.desc}</p>
             </div>
           ))}
         </div>
@@ -588,27 +556,27 @@ export function FinalCtaSection() {
         <div className="bileksa-gradient-border premium-glass-card overflow-hidden rounded-[2.5rem] p-8 sm:p-12">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-5">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-amber-800 ring-1 ring-amber-200/80">
+              <span className="inline-flex items-center gap-2 rounded-full border border-amber-300/35 bg-white/8 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-amber-200">
                 <span>Private AI Voice Demo</span>
               </span>
-              <h2 className="text-3xl font-extrabold tracking-tight text-[#121629] sm:text-5xl">
+              <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
                 NEVER MISS ANOTHER BUSINESS OPPORTUNITY.
               </h2>
-              <p className="max-w-xl text-base text-[#434960]">
+              <p className="max-w-xl text-base text-slate-200">
                 Discover how a 24/7 AI voice agent answers calls and captures opportunities for
                 your team.
               </p>
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-2.5 rounded-full bileksa-gradient-bg px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-10px_rgba(37,99,235,0.5)] transition-transform hover:-translate-y-0.5"
+                  className="group inline-flex items-center gap-2.5 rounded-full bileksa-gradient-bg px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-10px_rgba(37,99,235,0.55)] transition-transform hover:-translate-y-0.5"
                 >
                   <span>BOOK A PRIVATE AI DEMO</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="premium-glass-card inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-[#121629]"
+                  className="premium-glass-card inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white"
                 >
                   <span>CONTACT BILEKSA</span>
                 </Link>

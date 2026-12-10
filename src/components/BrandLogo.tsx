@@ -21,7 +21,7 @@ export function BrandLogo({ size = "md", href = "/" }: BrandLogoProps) {
 
   const content = (
     <span className="inline-flex items-center gap-2.5 select-none">
-      <span className="relative flex items-center justify-center rounded-xl bg-white p-0.5 shadow-sm ring-1 ring-slate-900/5">
+      <span className="relative flex items-center justify-center rounded-xl bg-white p-0.5 shadow-sm ring-1 ring-amber-300/40">
         <Image
           src="/images/bileksa-logo.png"
           alt="BILEKSA official logo"
@@ -31,7 +31,7 @@ export function BrandLogo({ size = "md", href = "/" }: BrandLogoProps) {
           priority
         />
       </span>
-      <span className={`font-semibold text-[#121629] ${textSizes[size]}`}>
+      <span className={`font-semibold text-white ${textSizes[size]}`}>
         BILEKSA
       </span>
     </span>
@@ -43,7 +43,7 @@ export function BrandLogo({ size = "md", href = "/" }: BrandLogoProps) {
     <Link
       href={href}
       aria-label="BILEKSA Home"
-      className="inline-flex items-center transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded-lg"
+      className="inline-flex items-center transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 rounded-lg"
     >
       {content}
     </Link>

@@ -40,8 +40,8 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/92 backdrop-blur-xl border-b border-slate-900/8 shadow-[0_8px_30px_-14px_rgba(18,22,41,0.12)]"
-          : "bg-white/75 backdrop-blur-md border-b border-transparent"
+          ? "bg-[#0a0d18]/88 backdrop-blur-xl border-b border-amber-300/25 shadow-[0_12px_32px_-10px_rgba(0,0,0,0.65)]"
+          : "bg-[#0a0d18]/68 backdrop-blur-lg border-b border-amber-300/15"
       }`}
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -56,8 +56,8 @@ export function Navbar() {
                 href={item.href}
                 className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                   active
-                    ? "text-[#121629] bg-[#F5F9FF]"
-                    : "text-[#434960] hover:text-[#121629] hover:bg-slate-50"
+                    ? "text-white bg-white/12"
+                    : "text-slate-300 hover:text-white hover:bg-white/8"
                 }`}
               >
                 {item.label}
@@ -75,7 +75,7 @@ export function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-2 rounded-full bileksa-gradient-bg px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.45)] transition-all hover:shadow-[0_14px_28px_-8px_rgba(124,58,237,0.5)] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            className="group inline-flex items-center gap-2 rounded-full bileksa-gradient-bg px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.55)] transition-all hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
           >
             <span>Book a Demo</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -87,14 +87,14 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex md:hidden items-center justify-center rounded-xl border border-slate-900/10 bg-white p-2 text-[#121629] shadow-xs"
+          className="inline-flex md:hidden items-center justify-center rounded-xl border border-amber-300/30 bg-[#121629]/85 p-2 text-white shadow-xs"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-900/8 bg-white/98 backdrop-blur-xl px-4 pb-6 pt-3 shadow-lg">
+        <div className="md:hidden border-t border-amber-300/20 bg-[#0b0e18]/96 backdrop-blur-xl px-4 pb-6 pt-3 shadow-2xl">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => {
               const active = isActive(item.href);
@@ -104,8 +104,8 @@ export function Navbar() {
                   href={item.href}
                   className={`rounded-xl px-4 py-3 text-base font-medium transition-colors ${
                     active
-                      ? "bg-[#F5F9FF] text-[#121629] font-semibold"
-                      : "text-[#434960] hover:bg-slate-50"
+                      ? "bg-white/12 text-white font-semibold"
+                      : "text-slate-300 hover:bg-white/8 hover:text-white"
                   }`}
                 >
                   {item.label}

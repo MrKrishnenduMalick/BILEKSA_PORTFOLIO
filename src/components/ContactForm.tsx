@@ -81,7 +81,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-name"
-            className="block text-xs font-bold uppercase tracking-wider text-[#434960]"
+            className="block text-xs font-bold uppercase tracking-wider text-slate-200"
           >
             Name *
           </label>
@@ -92,14 +92,14 @@ export function ContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your full name"
-            className="mt-2 w-full rounded-xl border border-slate-900/12 bg-white px-4 py-3 text-sm text-[#121629] placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="mt-2 w-full rounded-xl border border-amber-300/25 bg-[#0b0e18]/85 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/20"
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-email"
-            className="block text-xs font-bold uppercase tracking-wider text-[#434960]"
+            className="block text-xs font-bold uppercase tracking-wider text-slate-200"
           >
             Business Email *
           </label>
@@ -110,7 +110,7 @@ export function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com"
-            className="mt-2 w-full rounded-xl border border-slate-900/12 bg-white px-4 py-3 text-sm text-[#121629] placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="mt-2 w-full rounded-xl border border-amber-300/25 bg-[#0b0e18]/85 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/20"
           />
         </div>
       </div>
@@ -119,7 +119,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-company"
-            className="block text-xs font-bold uppercase tracking-wider text-[#434960]"
+            className="block text-xs font-bold uppercase tracking-wider text-slate-200"
           >
             Company *
           </label>
@@ -130,14 +130,14 @@ export function ContactForm() {
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="Your organisation name"
-            className="mt-2 w-full rounded-xl border border-slate-900/12 bg-white px-4 py-3 text-sm text-[#121629] placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="mt-2 w-full rounded-xl border border-amber-300/25 bg-[#0b0e18]/85 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/20"
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-industry"
-            className="block text-xs font-bold uppercase tracking-wider text-[#434960]"
+            className="block text-xs font-bold uppercase tracking-wider text-slate-200"
           >
             Industry *
           </label>
@@ -146,7 +146,7 @@ export function ContactForm() {
             required
             value={industry}
             onChange={(e) => setIndustry(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-slate-900/12 bg-white px-4 py-3 text-sm text-[#121629] focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="mt-2 w-full rounded-xl border border-amber-300/25 bg-[#0b0e18] px-4 py-3 text-sm text-white focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/20"
           >
             <option value="">Select industry</option>
             {INDUSTRIES.map((ind) => (
@@ -161,7 +161,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="contact-meeting"
-          className="block text-xs font-bold uppercase tracking-wider text-[#434960]"
+          className="block text-xs font-bold uppercase tracking-wider text-slate-200"
         >
           Preferred meeting time
         </label>
@@ -171,14 +171,14 @@ export function ContactForm() {
           value={preferredMeetingTime}
           onChange={(e) => setPreferredMeetingTime(e.target.value)}
           placeholder="e.g. Weekdays 2:00 PM – 5:00 PM IST (or your timezone)"
-          className="mt-2 w-full rounded-xl border border-slate-900/12 bg-white px-4 py-3 text-sm text-[#121629] placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+          className="mt-2 w-full rounded-xl border border-amber-300/25 bg-[#0b0e18]/85 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/20"
         />
       </div>
 
       <div>
         <label
           htmlFor="contact-requirements"
-          className="block text-xs font-bold uppercase tracking-wider text-[#434960]"
+          className="block text-xs font-bold uppercase tracking-wider text-slate-200"
         >
           Requirements *
         </label>
@@ -189,16 +189,16 @@ export function ContactForm() {
           value={requirements}
           onChange={(e) => setRequirements(e.target.value)}
           placeholder="Tell us about your incoming calls, common customer enquiries, languages, and appointment booking needs..."
-          className="mt-2 w-full rounded-xl border border-slate-900/12 bg-white px-4 py-3 text-sm text-[#121629] placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+          className="mt-2 w-full rounded-xl border border-amber-300/25 bg-[#0b0e18]/85 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/20"
         />
       </div>
 
       {state.status === "success" && (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900"
+          className="flex items-start gap-3 rounded-2xl border border-emerald-400/35 bg-emerald-500/15 p-4 text-sm text-emerald-100"
         >
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />
           <p>{state.message}</p>
         </div>
       )}
@@ -206,12 +206,12 @@ export function ContactForm() {
       {state.status === "unconfigured" && (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-[#FFFAF5] p-4 text-sm text-amber-950"
+          className="flex items-start gap-3 rounded-2xl border border-amber-300/40 bg-amber-400/10 p-4 text-sm text-amber-100"
         >
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+          <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
           <div className="space-y-2">
-            <p className="font-semibold">Live server delivery not connected yet</p>
-            <p className="text-xs leading-relaxed text-amber-900">
+            <p className="font-semibold text-white">Live server delivery not connected yet</p>
+            <p className="text-xs leading-relaxed text-amber-100/90">
               {state.message}
             </p>
             <a
@@ -220,7 +220,7 @@ export function ContactForm() {
               )}&body=${encodeURIComponent(
                 `Name: ${name}\nBusiness Email: ${email}\nCompany: ${company}\nIndustry: ${industry}\nPreferred Meeting Time: ${preferredMeetingTime || "Flexible"}\n\nRequirements:\n${requirements}`
               )}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-amber-950 hover:bg-amber-50 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
             >
               <span>Send via email app to bileksa.ai@gmail.com</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -232,9 +232,9 @@ export function ContactForm() {
       {state.status === "error" && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900"
+          className="flex items-start gap-3 rounded-2xl border border-rose-400/35 bg-rose-500/15 p-4 text-sm text-rose-100"
         >
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-300" />
           <p>{state.message}</p>
         </div>
       )}
@@ -242,7 +242,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={state.status === "submitting"}
-        className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bileksa-gradient-bg px-7 py-4 text-sm font-semibold text-white shadow-[0_14px_30px_-10px_rgba(37,99,235,0.5)] transition-all hover:-translate-y-0.5 disabled:opacity-60"
+        className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bileksa-gradient-bg px-7 py-4 text-sm font-semibold text-white shadow-[0_14px_30px_-10px_rgba(37,99,235,0.55)] transition-all hover:-translate-y-0.5 disabled:opacity-60"
       >
         <span>
           {state.status === "submitting"

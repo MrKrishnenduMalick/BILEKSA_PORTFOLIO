@@ -32,15 +32,15 @@ export function EstaraPreviewCard() {
   return (
     <div className="premium-glass-card overflow-hidden rounded-3xl">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-900/10 bg-white/55 px-4 py-3 backdrop-blur-md">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-white/5 px-4 py-3">
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bileksa-gradient-bg" />
-          <span className="text-xs font-bold text-[#121629]">
+          <span className="text-xs font-bold text-white">
             ESTARA · Lead &amp; Visit Console
           </span>
         </div>
 
-        <div className="flex items-center gap-1 rounded-full bg-[#F5F9FF] p-0.5">
+        <div className="flex items-center gap-1 rounded-full bg-white/10 p-0.5">
           {[
             { id: "overview" as const, label: "Live Leads" },
             { id: "analytics" as const, label: "Funnel" },
@@ -52,8 +52,8 @@ export function EstaraPreviewCard() {
               onClick={() => setTab(t.id)}
               className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
                 tab === t.id
-                  ? "bg-white text-[#121629] shadow-xs"
-                  : "text-[#6c738d] hover:text-[#121629]"
+                  ? "bg-white text-[#111528] shadow-xs"
+                  : "text-slate-300 hover:text-white"
               }`}
             >
               {t.label}
@@ -62,31 +62,31 @@ export function EstaraPreviewCard() {
         </div>
       </div>
 
-      {/* Visual Call -> Lead -> Visit Flow Strip (zero sentences!) */}
-      <div className="grid grid-cols-2 gap-2.5 border-b border-slate-900/6 bg-white/50 px-4 py-3 sm:grid-cols-4">
+      {/* KPI Strip */}
+      <div className="grid grid-cols-2 gap-2.5 border-b border-white/10 bg-black/20 px-4 py-3 sm:grid-cols-4">
         {[
-          { label: "Calls Answered", val: "214", badge: "100% 24/7", icon: PhoneCall, color: "text-blue-600" },
-          { label: "Leads Captured", val: "142", badge: "66% Qualified", icon: Users, color: "text-indigo-600" },
-          { label: "Hot Buyers", val: "48", badge: "Score 80+", icon: Flame, color: "text-orange-500" },
-          { label: "Visits Booked", val: "38", badge: "Ready Slots", icon: CalendarCheck, color: "text-emerald-600" },
+          { label: "Calls Answered", val: "214", badge: "100% 24/7", icon: PhoneCall, color: "text-sky-300" },
+          { label: "Leads Captured", val: "142", badge: "66% Qualified", icon: Users, color: "text-indigo-300" },
+          { label: "Hot Buyers", val: "48", badge: "Score 80+", icon: Flame, color: "text-orange-400" },
+          { label: "Visits Booked", val: "38", badge: "Ready Slots", icon: CalendarCheck, color: "text-emerald-400" },
         ].map((kpi) => {
           const Icon = kpi.icon;
           return (
             <div
               key={kpi.label}
-              className="rounded-2xl border border-white/85 bg-white/80 p-3 shadow-2xs backdrop-blur-sm"
+              className="soft-card rounded-2xl p-3"
             >
               <div className="flex items-center justify-between">
                 <Icon className={`h-4 w-4 ${kpi.color}`} />
-                <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300 ring-1 ring-emerald-400/25">
                   <TrendingUp className="h-2.5 w-2.5" />
                   {kpi.badge}
                 </span>
               </div>
-              <div className="mt-2 text-xl font-extrabold tracking-tight text-[#121629]">
+              <div className="mt-2 text-xl font-extrabold tracking-tight text-white">
                 {kpi.val}
               </div>
-              <div className="text-[11px] font-medium text-[#6c738d]">{kpi.label}</div>
+              <div className="text-[11px] font-medium text-slate-300">{kpi.label}</div>
             </div>
           );
         })}
@@ -95,43 +95,42 @@ export function EstaraPreviewCard() {
       <div className="p-4">
         {tab === "overview" && (
           <div className="grid gap-4 lg:grid-cols-12">
-            {/* Instant-Read Lead Queue */}
             <div className="space-y-2 lg:col-span-7">
-              <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#6c738d]">
+              <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-300">
                 <span>Incoming Qualified Leads</span>
-                <span className="text-blue-700">1,182 Listings</span>
+                <span className="text-amber-300">1,182 Listings</span>
               </div>
               {SAMPLE_LEADS.map((lead) => (
                 <div
                   key={lead.ref}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/90 bg-white/85 px-3.5 py-2.5 shadow-2xs"
+                  className="soft-card flex flex-wrap items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
                       className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                        lead.temp === "HOT" ? "bg-orange-500" : "bg-amber-400"
+                        lead.temp === "HOT" ? "bg-orange-400" : "bg-amber-300"
                       }`}
                     />
                     <div>
-                      <div className="text-xs font-bold text-[#121629]">
+                      <div className="text-xs font-bold text-white">
                         {lead.tag}
                       </div>
-                      <div className="flex items-center gap-1.5 text-[11px] text-[#6c738d]">
-                        <span className="font-semibold text-[#121629]">{lead.price}</span>
+                      <div className="flex items-center gap-1.5 text-[11px] text-slate-300">
+                        <span className="font-semibold text-white">{lead.price}</span>
                         <span>·</span>
                         <span>{lead.slot}</span>
                       </div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-[#F5F9FF] px-2.5 py-0.5 text-[11px] font-bold text-[#121629]">
+                    <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-bold text-white">
                       {lead.score}
                     </span>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                         lead.temp === "HOT"
-                          ? "bg-orange-50 text-orange-700 ring-1 ring-orange-200"
-                          : "bg-amber-50 text-amber-700 ring-1 ring-amber-200"
+                          ? "bg-orange-500/20 text-orange-300 ring-1 ring-orange-400/35"
+                          : "bg-amber-500/20 text-amber-200 ring-1 ring-amber-400/35"
                       }`}
                     >
                       {lead.temp}
@@ -141,12 +140,11 @@ export function EstaraPreviewCard() {
               ))}
             </div>
 
-            {/* Visual Lead Velocity + Lead Split */}
             <div className="space-y-3 lg:col-span-5">
-              <div className="rounded-2xl border border-white/90 bg-white/85 p-3.5">
-                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#6c738d]">
+              <div className="soft-card rounded-2xl p-3.5">
+                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-300">
                   <span>Daily Leads Captured</span>
-                  <span className="inline-flex items-center gap-1 text-blue-600 font-bold">
+                  <span className="inline-flex items-center gap-1 text-sky-300 font-bold">
                     <BarChart3 className="h-3.5 w-3.5" /> Peak 21/day
                   </span>
                 </div>
@@ -155,25 +153,24 @@ export function EstaraPreviewCard() {
                     <div
                       key={i}
                       title={`Day ${i + 1}: ${val} leads`}
-                      className="flex-1 rounded-t-md bileksa-gradient-bg opacity-90"
+                      className="flex-1 rounded-t-md bileksa-gradient-bg"
                       style={{ height: `${Math.round((val / 21) * 100)}%` }}
                     />
                   ))}
                 </div>
               </div>
 
-              {/* Visual Buyer Temperature Ratio Bar */}
-              <div className="rounded-2xl border border-white/90 bg-white/85 p-3.5 space-y-2">
-                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#6c738d]">
+              <div className="soft-card rounded-2xl p-3.5 space-y-2">
+                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-300">
                   <span>Buyer Temperature</span>
-                  <span>142 Total</span>
+                  <span className="text-white">142 Total</span>
                 </div>
-                <div className="flex h-3 w-full overflow-hidden rounded-full bg-slate-100">
-                  <div className="bg-orange-500" style={{ width: "34%" }} title="Hot 34%" />
-                  <div className="bg-amber-400" style={{ width: "48%" }} title="Warm 48%" />
-                  <div className="bg-sky-300" style={{ width: "18%" }} title="Cold 18%" />
+                <div className="flex h-3 w-full overflow-hidden rounded-full bg-white/10">
+                  <div className="bg-orange-400" style={{ width: "34%" }} title="Hot 34%" />
+                  <div className="bg-amber-300" style={{ width: "48%" }} title="Warm 48%" />
+                  <div className="bg-sky-400" style={{ width: "18%" }} title="Cold 18%" />
                 </div>
-                <div className="flex justify-between text-[10px] font-semibold text-[#434960]">
+                <div className="flex justify-between text-[10px] font-semibold text-slate-200">
                   <span>● 34% Hot</span>
                   <span>● 48% Warm</span>
                   <span>● 18% Cold</span>
@@ -185,8 +182,8 @@ export function EstaraPreviewCard() {
 
         {tab === "analytics" && (
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-white/90 bg-white/85 p-4 space-y-3">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#6c738d]">
+            <div className="soft-card rounded-2xl p-4 space-y-3">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
                 Call → Visit Funnel
               </div>
               {[
@@ -196,11 +193,11 @@ export function EstaraPreviewCard() {
                 { label: "Visits Requested", count: 38, pct: 18 },
               ].map((row) => (
                 <div key={row.label} className="space-y-1">
-                  <div className="flex justify-between text-xs font-semibold text-[#121629]">
+                  <div className="flex justify-between text-xs font-semibold text-white">
                     <span>{row.label}</span>
                     <span>{row.count}</span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-2 overflow-hidden rounded-full bg-white/10">
                     <div
                       className="h-full rounded-full bileksa-gradient-bg"
                       style={{ width: `${row.pct}%` }}
@@ -210,8 +207,8 @@ export function EstaraPreviewCard() {
               ))}
             </div>
 
-            <div className="rounded-2xl border border-white/90 bg-white/85 p-4 space-y-3">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#6c738d]">
+            <div className="soft-card rounded-2xl p-4 space-y-3">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
                 Top Doubts Handled
               </div>
               {[
@@ -221,13 +218,13 @@ export function EstaraPreviewCard() {
                 { label: "Family Sign-off", count: 17, pct: 32 },
               ].map((obj) => (
                 <div key={obj.label} className="space-y-1">
-                  <div className="flex justify-between text-xs font-semibold text-[#121629]">
+                  <div className="flex justify-between text-xs font-semibold text-white">
                     <span>{obj.label}</span>
                     <span>{obj.count}</span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-2 overflow-hidden rounded-full bg-white/10">
                     <div
-                      className="h-full rounded-full bg-amber-400"
+                      className="h-full rounded-full bg-amber-300"
                       style={{ width: `${obj.pct}%` }}
                     />
                   </div>
@@ -240,9 +237,9 @@ export function EstaraPreviewCard() {
         {tab === "chat" && (
           <div className="grid gap-4 sm:grid-cols-12">
             <div className="space-y-2.5 sm:col-span-7">
-              <div className="rounded-xl bg-white/90 p-3 text-xs text-[#434960] border border-slate-900/6">
-                <div className="flex items-center gap-1.5 font-bold text-[#121629]">
-                  <PhoneCall className="h-3.5 w-3.5 text-blue-600" />
+              <div className="soft-card rounded-xl p-3 text-xs text-slate-200">
+                <div className="flex items-center gap-1.5 font-bold text-white">
+                  <PhoneCall className="h-3.5 w-3.5 text-sky-300" />
                   <span>Priya · ESTARA AI</span>
                 </div>
                 <p className="mt-1">
@@ -252,38 +249,38 @@ export function EstaraPreviewCard() {
               <div className="ml-6 rounded-xl bg-blue-600 p-3 text-xs text-white">
                 &ldquo;3 BHK in Kolkata under 1.2 Cr, ready to move.&rdquo;
               </div>
-              <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-3 text-xs font-semibold text-emerald-800">
-                <ShieldCheck className="h-4 w-4" />
+              <div className="flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-500/15 p-3 text-xs font-semibold text-emerald-200">
+                <ShieldCheck className="h-4 w-4 text-emerald-300" />
                 <span>3 Verified Matches</span>
                 <ArrowRight className="h-3.5 w-3.5" />
                 <span>Sat 11 AM Visit Requested</span>
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/90 bg-white/85 p-3.5 sm:col-span-5">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#6c738d]">
+            <div className="soft-card rounded-xl p-3.5 sm:col-span-5">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
                 Captured Buyer Card
               </div>
               <dl className="mt-2.5 space-y-2 text-xs">
                 <div className="flex items-center justify-between">
-                  <dt className="flex items-center gap-1 text-[#6c738d]">
+                  <dt className="flex items-center gap-1 text-slate-300">
                     <MapPin className="h-3 w-3" /> City
                   </dt>
-                  <dd className="font-bold text-[#121629]">Kolkata</dd>
+                  <dd className="font-bold text-white">Kolkata</dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt className="flex items-center gap-1 text-[#6c738d]">
+                  <dt className="flex items-center gap-1 text-slate-300">
                     <Home className="h-3 w-3" /> Unit
                   </dt>
-                  <dd className="font-bold text-[#121629]">3 BHK · Ready</dd>
+                  <dd className="font-bold text-white">3 BHK · Ready</dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt className="text-[#6c738d]">Budget</dt>
-                  <dd className="font-bold text-[#121629]">≤ ₹1.2 Cr</dd>
+                  <dt className="text-slate-300">Budget</dt>
+                  <dd className="font-bold text-white">≤ ₹1.2 Cr</dd>
                 </div>
-                <div className="flex items-center justify-between border-t border-slate-900/8 pt-2">
-                  <dt className="text-[#6c738d]">Status</dt>
-                  <dd className="inline-flex items-center gap-1 font-bold text-emerald-700">
+                <div className="flex items-center justify-between border-t border-white/10 pt-2">
+                  <dt className="text-slate-300">Status</dt>
+                  <dd className="inline-flex items-center gap-1 font-bold text-emerald-300">
                     <CheckCircle2 className="h-3.5 w-3.5" /> Booked
                   </dd>
                 </div>

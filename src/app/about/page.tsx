@@ -52,18 +52,18 @@ export default function AboutPage() {
   return (
     <div className="gold-glass-backdrop">
       {/* Editorial Hero */}
-      <section className="relative border-b border-amber-400/20 py-16 sm:py-22">
+      <section className="relative border-b border-amber-300/20 py-16 sm:py-22">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6 space-y-5">
-              <span className="premium-glass-card inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-violet-700">
+              <span className="premium-glass-card inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-amber-200">
                 <span>About BILEKSA</span>
               </span>
-              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+              <h1 className="text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-5xl">
                 WE MAKE BUSINESS COMMUNICATION{" "}
                 <span className="bileksa-gradient-text">SMARTER.</span>
               </h1>
-              <p className="text-base text-slate-200">
+              <p className="text-base text-slate-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]">
                 BILEKSA builds intelligent AI voice experiences that answer calls, support
                 customers, and capture opportunities 24/7.
               </p>
@@ -77,7 +77,7 @@ export default function AboutPage() {
                 </Link>
                 <Link
                   href="/contact"
-                  className="premium-glass-card inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-[#121629]"
+                  className="premium-glass-card inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
                 >
                   <span>Book a Private AI Demo</span>
                 </Link>
@@ -115,12 +115,12 @@ export default function AboutPage() {
                     <span className="text-xs font-extrabold tracking-widest bileksa-gradient-text">
                       {block.num}
                     </span>
-                    <Icon className="h-5 w-5 text-blue-600" />
+                    <Icon className="h-5 w-5 text-amber-300" />
                   </div>
-                  <h2 className="mt-4 text-lg font-bold text-[#121629]">
+                  <h2 className="mt-4 text-lg font-bold text-white">
                     {block.title}
                   </h2>
-                  <p className="mt-2 text-sm text-[#434960]">{block.body}</p>
+                  <p className="mt-2 text-sm text-slate-300">{block.body}</p>
                 </article>
               );
             })}
