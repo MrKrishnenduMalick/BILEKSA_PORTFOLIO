@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --bg-pure: #ffffff;
+  --bg-lavender: #f8f7fc;
+  --bg-ice: #f5f9ff;
+  --bg-peach: #fffaf5;
+
+  --ink-primary: #121629;
+  --ink-secondary: #434960;
+  --ink-muted: #6c738d;
+
+  --border-subtle: rgba(18, 22, 41, 0.08);
+  --border-hover: rgba(59, 130, 246, 0.28);
+
+  --accent-cyan: #00c2ff;
+  --accent-blue: #2563eb;
+  --accent-violet: #7c3aed;
+  --accent-magenta: #d946ef;
+  --accent-orange: #f97316;
+  --accent-yellow: #facc15;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-pure);
+  color: var(--ink-primary);
+}
+
+body {
+  background-color: var(--bg-pure);
+  color: var(--ink-primary);
+  font-family: "Plus Jakarta Sans", "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.bileksa-gradient-text {
+  background: linear-gradient(120deg, #00b4ff 0%, #2563eb 28%, #8b5cf6 58%, #ec4899 82%, #f97316 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bileksa-gradient-bg {
+  background: linear-gradient(115deg, #00b4ff 0%, #2563eb 32%, #7c3aed 64%, #ec4899 86%, #f97316 100%);
+}
+
+.bileksa-gradient-border {
+  position: relative;
+}
+
+.bileksa-gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(0, 194, 255, 0.45), rgba(124, 58, 237, 0.4), rgba(249, 115, 22, 0.4));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.soft-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 4px 24px -6px rgba(18, 22, 41, 0.05),
+    0 1px 3px rgba(18, 22, 41, 0.03);
+}
+
+.floating-review-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(18, 22, 41, 0.06);
+  box-shadow:
+    0 24px 60px -18px rgba(31, 41, 88, 0.12),
+    0 6px 20px -6px rgba(18, 22, 41, 0.05);
+}
+
+@keyframes voiceWave {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-bar {
+  animation: voiceWave 1.15s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .voice-bar {
+    animation: none;
+    transform: scaleY(0.65);
+  }
+}
