@@ -238,28 +238,33 @@ export function EstaraPreviewCard() {
           <div className="grid gap-4 sm:grid-cols-12">
             <div className="space-y-2.5 sm:col-span-7">
               <div className="soft-card rounded-xl p-3 text-xs text-slate-200">
-                <div className="flex items-center gap-1.5 font-bold text-white">
-                  <PhoneCall className="h-3.5 w-3.5 text-sky-300" />
-                  <span>Priya · ESTARA AI</span>
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-1.5 font-bold text-white">
+                    <PhoneCall className="h-3.5 w-3.5 text-sky-300" />
+                    <span>Priya · ESTARA AI</span>
+                  </span>
+                  <span className="text-[10px] font-semibold text-amber-200">
+                    Live Ref: EST-409
+                  </span>
                 </div>
                 <p className="mt-1">
                   &ldquo;Share your city, size, and budget—I&apos;ll match verified homes.&rdquo;
                 </p>
               </div>
               <div className="ml-6 rounded-xl bg-blue-600 p-3 text-xs text-white">
-                &ldquo;3 BHK in Kolkata under 1.2 Cr, ready to move.&rdquo;
+                &ldquo;3 BHK in Kolkata under 1.15 Cr, ready to move.&rdquo;
               </div>
-              <div className="flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-500/15 p-3 text-xs font-semibold text-emerald-200">
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-500/15 p-3 text-xs font-semibold text-emerald-200">
                 <ShieldCheck className="h-4 w-4 text-emerald-300" />
                 <span>3 Verified Matches</span>
                 <ArrowRight className="h-3.5 w-3.5" />
-                <span>Sat 11 AM Visit Requested</span>
+                <span>EST-409 · Sat 11 AM Visit</span>
               </div>
             </div>
 
             <div className="soft-card rounded-xl p-3.5 sm:col-span-5">
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                Captured Buyer Card
+                Captured Buyer Card · EST-409
               </div>
               <dl className="mt-2.5 space-y-2 text-xs">
                 <div className="flex items-center justify-between">
@@ -276,12 +281,12 @@ export function EstaraPreviewCard() {
                 </div>
                 <div className="flex items-center justify-between">
                   <dt className="text-slate-300">Budget</dt>
-                  <dd className="font-bold text-white">≤ ₹1.2 Cr</dd>
+                  <dd className="font-bold text-white">₹1.15 Cr · Score 92</dd>
                 </div>
                 <div className="flex items-center justify-between border-t border-white/10 pt-2">
                   <dt className="text-slate-300">Status</dt>
                   <dd className="inline-flex items-center gap-1 font-bold text-emerald-300">
-                    <CheckCircle2 className="h-3.5 w-3.5" /> Booked
+                    <CheckCircle2 className="h-3.5 w-3.5" /> Sat 11 AM
                   </dd>
                 </div>
               </dl>
