@@ -1,11 +1,11 @@
 {
-  "/api/contact/route": "/api/contact",
   "/_not-found/page": "/_not-found",
+  "/api/contact/route": "/api/contact",
   "/robots.txt/route": "/robots.txt",
   "/sitemap.xml/route": "/sitemap.xml",
   "/page": "/",
   "/work/[slug]/page": "/work/[slug]",
-  "/about/page": "/about",
   "/contact/page": "/contact",
+  "/about/page": "/about",
   "/work/page": "/work"
 }

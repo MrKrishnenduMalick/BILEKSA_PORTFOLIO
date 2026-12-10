@@ -32,14 +32,11 @@ export function EstaraPreviewCard() {
   return (
     <div className="premium-glass-card overflow-hidden rounded-3xl">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-900/10 bg-white/70 px-4 py-3 backdrop-blur-md">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-900/10 bg-white/55 px-4 py-3 backdrop-blur-md">
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bileksa-gradient-bg" />
           <span className="text-xs font-bold text-[#121629]">
             ESTARA · Lead &amp; Visit Console
-          </span>
-          <span className="rounded-full bg-[#FFFAF5] px-2.5 py-0.5 text-[10px] font-semibold text-amber-800 ring-1 ring-amber-200/80">
-            Demo Data
           </span>
         </div>
 

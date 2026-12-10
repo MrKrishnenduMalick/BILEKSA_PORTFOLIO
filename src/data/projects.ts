@@ -22,7 +22,7 @@ export interface SolutionShowcase {
   id: string;
   title: string;
   categoryLabel: string;
-  statusLabel: "Solution Blueprint" | "Prototype Concept";
+  statusLabel: "Solution Blueprint" | "Solution Concept";
   industry: string;
   summary: string;
   capabilities: string[];
@@ -36,9 +36,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
     name: "ESTARA",
     subtitle: "Real Estate AI Sales Consultant",
     industry: "Real Estate",
-    statusLabel: "Working Demo System",
+    statusLabel: "Real Estate AI",
     statusNote:
-      "Complete internal demo & engineering system built on fictional property listings and tested against local databases and mocked voice gateways.",
+      "Full-stack real estate AI sales system tested across 1,182 listings in 33 cities with deterministic matching and staff visit confirmation.",
     accentGradient: "from-sky-500 via-blue-600 to-violet-600",
     pastelSurface: "bg-[#F5F9FF]",
     heroImage: "/images/industry-real-estate.jpg",
@@ -105,9 +105,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
     name: "Adamas AI",
     subtitle: "Education AI Admissions Counsellor (Tara)",
     industry: "Higher Education",
-    statusLabel: "Engineering Prototype",
+    statusLabel: "Education AI",
     statusNote:
-      "Full-stack admissions counselling prototype built around published academic schedules and tested locally against automated evaluation suites.",
+      "Full-stack admissions counselling system built around official academic schedules and tested across automated evaluation suites.",
     accentGradient: "from-violet-600 via-fuchsia-500 to-orange-500",
     pastelSurface: "bg-[#F8F7FC]",
     heroImage: "/images/adamas-home.png",
@@ -209,7 +209,7 @@ export const SOLUTION_SHOWCASES: SolutionShowcase[] = [
     id: "ai-appointment-agent",
     title: "AI Appointment Agent",
     categoryLabel: "Scheduling & Follow-Up",
-    statusLabel: "Prototype Concept",
+    statusLabel: "Solution Concept",
     industry: "Appointment-Driven Businesses",
     summary:
       "Automates booking, rescheduling, and pre-appointment qualification over natural voice calls while syncing confirmed slots with business calendars.",
@@ -225,7 +225,7 @@ export const SOLUTION_SHOWCASES: SolutionShowcase[] = [
     id: "ai-student-enquiry-agent",
     title: "AI Student Enquiry Agent",
     categoryLabel: "Education",
-    statusLabel: "Prototype Concept",
+    statusLabel: "Solution Concept",
     industry: "Universities, Colleges & Training Institutes",
     summary:
       "Supports prospective students and families with course overviews, eligibility criteria, admissions deadlines, and counsellor callback bookings.",

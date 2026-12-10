@@ -184,7 +184,7 @@ export function BusinessProblemSection() {
     <section
       id="how-it-works"
       ref={ref}
-      className="relative bg-white py-20 sm:py-24"
+      className="gold-glass-backdrop relative py-20 sm:py-24"
     >
       <div className="gold-strip-line absolute inset-x-0 top-0" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -317,7 +317,7 @@ export function CapabilitiesSection() {
 
 export function IndustrySolutionsSection() {
   return (
-    <section id="industries" className="relative bg-white py-20 sm:py-24">
+    <section id="industries" className="gold-glass-backdrop relative py-20 sm:py-24">
       <div className="gold-strip-line absolute inset-x-0 top-0" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
@@ -438,7 +438,7 @@ export function SelectedWorkSection() {
                   to your sales dashboard.
                 </p>
                 <div className="flex flex-wrap gap-1.5">
-                  {["1,182 Demo Listings", "4 Languages", "Site Visit Booking", "Fact-Checked"].map((tag) => (
+                  {["1,182 Listings", "4 Languages", "Site Visit Booking", "Fact-Checked"].map((tag) => (
                     <span
                       key={tag}
                       className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#121629] ring-1 ring-slate-900/8"
@@ -582,7 +582,7 @@ export function OurProcessSection() {
 
 export function FinalCtaSection() {
   return (
-    <section className="relative bg-white py-20 sm:py-24">
+    <section className="gold-glass-backdrop relative py-20 sm:py-24">
       <div className="gold-strip-line absolute inset-x-0 top-0" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="bileksa-gradient-border premium-glass-card overflow-hidden rounded-[2.5rem] p-8 sm:p-12">

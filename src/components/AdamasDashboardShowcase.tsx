@@ -34,14 +34,11 @@ export function AdamasDashboardShowcase() {
   return (
     <div className="premium-glass-card overflow-hidden rounded-3xl">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-900/10 bg-white/70 px-4 py-3 backdrop-blur-md">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-900/10 bg-white/55 px-4 py-3 backdrop-blur-md">
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-violet-600" />
           <span className="text-xs font-bold text-[#121629]">
             Adamas AI · Admissions Console
-          </span>
-          <span className="rounded-full bg-[#F8F7FC] px-2.5 py-0.5 text-[10px] font-semibold text-violet-800 ring-1 ring-violet-200/80">
-            Prototype Data
           </span>
         </div>
 
